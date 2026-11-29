@@ -98,11 +98,14 @@ export default function CalculationPage() {
         <section className="card p-6">
           <h2 className="font-display text-lg font-bold">Resultado do motor Java</h2>
           {!result ? <p className="mt-3 text-sm text-ink-soft">{loadingResult ? "Consultando cálculo anterior..." : "Ainda não existe cálculo salvo para este projeto."}</p> : <>
-            <p className="mt-4 text-xs text-ink-faint">Demanda de projeto (Dproj)</p>
-            <p className="font-mono text-4xl font-bold text-brand-800">{fmt(result.resultado?.dproj)} <span className="text-base">kVA</span></p>
+            <p className="mt-4 text-xs text-ink-faint">
+              {result.resultado?.dproj != null ? "Demanda de projeto (Dproj)" : "Demanda total calculada (Ded · Média Tensão)"}
+            </p>
+            <p className="font-mono text-4xl font-bold text-brand-800">{fmt(result.resultado?.dproj ?? result.resultado?.ded)} <span className="text-base">kVA</span></p>
             <p className="mt-2 text-xs text-ink-faint">Calculado em: {result.calculadoEm ? new Date(result.calculadoEm).toLocaleString("pt-BR") : "—"}</p>
             <div className="mt-5 space-y-2"><h3 className="font-semibold text-sm">Memorial de cálculo</h3>{(result.memorial || []).map((step) => <div key={`${step.ordem}-${step.idRegra}`} className="border-t border-line py-2"><p className="text-sm font-medium">{step.ordem}. {step.descricao}</p><p className="mt-1 text-xs text-ink-soft">{step.formulaAplicada || step.formulaSimbolica}</p><p className="mt-1 text-xs font-semibold">{step.resultadoTexto || `${fmt(step.valor)} ${step.unidade || ""}`}</p></div>)}</div>
-            <button type="button" disabled={busy || !["rascunho", "em_correcao"].includes(project?.status)} onClick={submeter} className="btn-accent mt-5 w-full"><Send size={15}/>Enviar para análise</button>
+            {error && <p role="alert" className="mt-4 whitespace-pre-line rounded-lg bg-bad-soft p-3 text-sm text-bad">{error}</p>}
+            <button type="button" disabled={busy || !["rascunho", "em_correcao"].includes(project?.status)} onClick={submeter} className="btn-accent mt-5 w-full"><Send size={15}/>{busy ? "Enviando para análise..." : "Enviar para análise"}</button>
           </>}
         </section>
       </aside>
