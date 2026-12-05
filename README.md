@@ -13,6 +13,19 @@ demanda calculada em unidades consumidoras acima de 50 kVA.
 - **Axios** como cliente HTTP, já preparado para o backend Java
 - **Lucide React** para os ícones
 
+## Acessar a aplicação publicada no Render
+
+Também é possível acessar o NeoDemanda pela versão publicada no Render, sem
+precisar executar o frontend localmente.
+
+**Antes de abrir o frontend, acesse o backend em uma guia do navegador:**
+
+1. Abra [https://neodemanda-backend.onrender.com/](https://neodemanda-backend.onrender.com/).
+2. Em outra guia, abra o frontend:
+   [https://neodemanda-frontend.onrender.com/](https://neodemanda-frontend.onrender.com/).
+
+Mantenha essa ordem: primeiro acesse o backend e depois abra o frontend.
+
 ## Rodando localmente
 
 ```bash
